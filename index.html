@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>富國島玩家｜LISA SPA × Blue Waves 台灣專屬票券行程網</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-teal-900 text-teal-50 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-300"></i>
+          台灣專人代發電子票・富國島 LISA SPA 門市可現場取票
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-teal-200">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          越南客服專線：+84 328 915 685
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-teal-200 hidden sm:inline">即時參考匯率：10,000₫ ≈ NT$13</span>
+        <div class="inline-flex rounded-full bg-teal-800 p-0.5 border border-teal-700" role="group" aria-label="幣別切換">
+          <button id="btn-curr-twd" type="button" class="px-2.5 py-0.5 rounded-full text-xs font-semibold transition bg-white text-teal-900 shadow-sm">
+            NT$ 台幣
+          </button>
+          <button id="btn-curr-vnd" type="button" class="px-2.5 py-0.5 rounded-full text-xs font-semibold transition text-teal-100 hover:text-white">
+            ₫ 越南盾
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="palmtree" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">
+            富國島玩家 <span class="text-teal-600 font-bold text-xs sm:text-sm">LISA × BlueWaves</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-0.5 hidden sm:block">台灣專屬優惠票券・包團・飯店・包車</div>
+        </div>
+      </a>
+
+      <!-- Search Bar (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="搜尋珍珠樂園、纜車、吉普車、飯店、包車..."
+            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 border border-transparent focus:bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-100 rounded-full outline-none transition"
+          />
+          <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="清除搜尋">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#pickup-payment" class="hidden lg:inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-teal-700 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition">
+          <i data-lucide="store" class="w-4 h-4 text-teal-600"></i>
+          取票與付款
+        </a>
+        <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-3.5 sm:px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">購物車</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-orange-500 text-white rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          id="mobile-search-input"
+          type="text"
+          placeholder="搜尋富國島門票、行程、飯店、接送..."
+          class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:bg-white focus:border-teal-500 rounded-full outline-none transition"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-slate-900">
+    <div class="absolute inset-0">
+      <img
+        src="images/hero.jpg"
+        alt="富國島跨海纜車與碧海藍天"
+        class="w-full h-full object-cover opacity-70"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/60 to-transparent"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-teal-100 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full mb-4">
+          <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+          台灣旅客首選・2026 富國島官方同步價・中文即時服務
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          富國島玩透透：<br class="sm:hidden" />樂園套票、跳島、飯店一次訂齊
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed">
+          支援 <strong class="text-white">台灣代發電子票 (QR Code)</strong> 快速入園，也可選擇於越南自有門市 <strong class="text-amber-300">LISA SPA 現場取票／付現</strong>，付款支援台幣轉帳、LINE Pay、信用卡與越南現金！
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" data-quick-cat="tickets" class="quick-cat-btn inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-full shadow-lg transition text-sm">
+            <i data-lucide="ticket" class="w-4 h-4"></i>
+            逛樂園套票 (26)
+          </button>
+          <button type="button" data-quick-cat="tours" class="quick-cat-btn inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur text-white border border-white/30 font-semibold px-5 py-2.5 rounded-full transition text-sm">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            跳島與包團 (12)
+          </button>
+          <button type="button" data-quick-cat="hotels" class="quick-cat-btn inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur text-white border border-white/30 font-semibold px-5 py-2.5 rounded-full transition text-sm">
+            <i data-lucide="hotel" class="w-4 h-4"></i>
+            精選飯店房券
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Taiwan Service Highlights Strip -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+          <i data-lucide="qr-code" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900">台灣代發電子票</div>
+          <div class="text-xs text-slate-500">LINE / Email 收 QR Code 免排隊</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900">LISA SPA 店面取票</div>
+          <div class="text-xs text-slate-500">越南門市自取・可順便越式洗髮</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+          <i data-lucide="credit-card" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900">多元台越付款方式</div>
+          <div class="text-xs text-slate-500">台幣轉帳 / LINE Pay / 刷卡 / 付現</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="badge-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900">透明公道價無隱藏</div>
+          <div class="text-xs text-slate-500">含合格快艇保險・24/7 中文支援</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <!-- Category Navigation Tabs -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+        <button type="button" data-cat="all" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-teal-600 text-white shadow-sm">
+          全部商品 (59)
+        </button>
+        <button type="button" data-cat="tickets" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:border-teal-400">
+          🎡 遊樂設施套票 (26)
+        </button>
+        <button type="button" data-cat="tours" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:border-teal-400">
+          🚤 跳島與包團行程 (12)
+        </button>
+        <button type="button" data-cat="hotels" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:border-teal-400">
+          🏨 飯店與度假村 (9)
+        </button>
+        <button type="button" data-cat="cars" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:border-teal-400">
+          🚐 機場接送與包車 (12)
+        </button>
+      </div>
+
+      <div class="text-sm text-slate-500 shrink-0" id="result-count">
+        顯示 59 項精選商品
+      </div>
+    </div>
+
+    <!-- Sub-filters (Dynamic based on Category) -->
+    <div id="subfilter-bar" class="hidden mb-6 flex flex-wrap items-center gap-2"></div>
+
+    <!-- Height / Age Policy Notice (Shown for Tickets) -->
+    <div id="ticket-policy-banner" class="hidden mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900">
+      <div class="font-bold flex items-center gap-1.5 mb-1">
+        <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+        富國島樂園票券身高與長者購票規定
+      </div>
+      <ul class="list-disc list-inside space-y-0.5 text-amber-800">
+        <li><strong>Vinpearl 珍珠系列（奇幻樂園／Safari 動物園）：</strong>100 cm 以下免費；100–139 cm 適用兒童價；140 cm 以上成人價。<strong>年滿 60 歲長者適用兒童價</strong>（須出示護照正本）。</li>
+        <li><strong>Sun World 太陽世界（香島纜車／日落小鎮）：</strong>100 cm 以下免費；100–140 cm 兒童價；140 cm 以上成人價（含水上樂園、主題樂園與親吻橋，60 歲以上無專屬優惠）。</li>
+      </ul>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+        <i data-lucide="search-x" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-800">找不到符合條件的商品</h3>
+      <p class="text-sm text-slate-500 mt-1">請嘗試更換關鍵字或切換其他分類</p>
+      <button id="reset-filters-btn" type="button" class="mt-4 px-4 py-2 bg-teal-600 text-white text-sm font-semibold rounded-full hover:bg-teal-700 transition">
+        顯示全部商品
+      </button>
+    </div>
+  </main>
+
+  <!-- Pickup & Payment Guide Section -->
+  <section id="pickup-payment" class="bg-slate-100 border-t border-slate-200 py-12 px-4 sm:px-6 mt-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">專為台灣旅客打造</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">雙軌取票服務 × 多元安心付款</h2>
+        <p class="text-sm text-slate-600 mt-2">無論您出發前就想拿到電子票，或是人到越南再找我們實體門市取票，都能彈性配合。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Pickup Option 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+            <i data-lucide="smartphone" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full mb-2">取票方式 1・最推薦</div>
+            <h3 class="text-lg font-bold text-slate-900">台灣代發官方電子票 (QR Code)</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              下單完成台幣付款後，由台灣專人直接為您向園區開立官方電子憑證，透過 LINE 或 Email 寄送 QR Code。抵達現場直接掃碼入園，免換票、免語言溝通障礙。
+            </p>
+          </div>
+        </div>
+
+        <!-- Pickup Option 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm flex flex-col sm:flex-row gap-5">
+          <img src="images/lisa-spa.jpg" alt="LISA SPA 越式洗髮與按摩" class="w-full sm:w-28 h-32 sm:h-28 object-cover rounded-xl shrink-0" />
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full mb-2">取票方式 2・自有門市</div>
+            <h3 class="text-lg font-bold text-slate-900">越南 LISA SPA 店面現場取票</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              我們在越南擁有自有品牌門市 <strong>LISA SPA</strong>（專營正宗越式洗髮、足部／全身按摩、熱石按摩與美甲）。您可預約到店領取實體票券或核對訂單，同時支援門市現金付款！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods Strip -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <i data-lucide="wallet" class="w-5 h-5 text-teal-600"></i>
+          支援付款方式（結帳時可自由選擇）
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-sm text-slate-900">🏦 台灣銀行轉帳 / ATM</div>
+            <div class="text-xs text-slate-500 mt-1">台幣直接匯款，零海外刷卡手續費</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-sm text-slate-900">📱 LINE Pay / 街口支付</div>
+            <div class="text-xs text-slate-500 mt-1">台灣常用行動支付，掃碼快速結帳</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-sm text-slate-900">💳 信用卡線上刷卡</div>
+            <div class="text-xs text-slate-500 mt-1">支援 Visa / Mastercard / JCB</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <div class="font-bold text-sm text-amber-900">💵 LISA SPA 門市付現</div>
+            <div class="text-xs text-amber-700 mt-1">越南盾或台幣現場支付（限店面取票）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="font-extrabold text-lg text-white">富國島玩家｜LISA × Blue Waves</div>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+          結合越南在地旅行社 Blue Waves Travel（Grand World Shophouse VH 153）與自有門市 LISA SPA，提供台灣旅客最安心、價格透明的富國島自由行服務。
+        </p>
+      </div>
+      <div>
+        <div class="font-bold text-sm text-white mb-2">聯絡與門市資訊</div>
+        <ul class="text-xs space-y-1.5 text-slate-400">
+          <li>📍 Grand World, Shophouse VH 153, Gành Dầu, Phú Quốc</li>
+          <li>💆‍♀️ 越南取票據點：LISA SPA（越式洗髮・按摩・美甲）</li>
+          <li>📞 熱線 / WhatsApp：+84 328 915 685</li>
+          <li>✉️ Email：info@bluewavestravel.com</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold text-sm text-white mb-2">快速導覽</div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button type="button" data-quick-cat="tickets" class="quick-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition">遊樂套票</button>
+          <button type="button" data-quick-cat="tours" class="quick-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition">跳島行程</button>
+          <button type="button" data-quick-cat="hotels" class="quick-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition">飯店房券</button>
+          <button type="button" data-quick-cat="cars" class="quick-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition">包車接送</button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
+      © 2026 富國島玩家 LISA × Blue Waves Travel. 台幣金額依即時參考匯率換算，實際結帳金額以訂單確認為準。
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="relative h-52 sm:h-60 bg-slate-100">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="close-product-modal" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition" aria-label="關閉">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="modal-badge" class="hidden absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white shadow"></span>
+      </div>
+      <div class="p-6">
+        <div id="modal-category-label" class="text-xs font-bold text-teal-600 uppercase tracking-wide"></div>
+        <h3 id="modal-title" class="text-xl font-extrabold text-slate-900 mt-1"></h3>
+        <p id="modal-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+        <div id="modal-meta" class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1"></div>
+
+        <!-- Date & Quantity Selection -->
+        <div class="mt-5 space-y-4">
+          <div>
+            <label for="modal-date" class="block text-xs font-bold text-slate-700 mb-1">預計使用 / 入住日期</label>
+            <input id="modal-date" type="date" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Adult Qty -->
+            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div>
+                <div id="modal-adult-label" class="text-sm font-bold text-slate-900">成人</div>
+                <div id="modal-adult-price" class="text-xs font-semibold text-teal-700"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="adult-minus" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold">-</button>
+                <span id="adult-qty-val" class="w-6 text-center text-sm font-bold">1</span>
+                <button type="button" id="adult-plus" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold">+</button>
+              </div>
+            </div>
+
+            <!-- Child Qty (hidden if uniform price / car / hotel) -->
+            <div id="modal-child-box" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-slate-900">兒童 / 長者</div>
+                <div id="modal-child-price" class="text-xs font-semibold text-teal-700"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="child-minus" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold">-</button>
+                <span id="child-qty-val" class="w-6 text-center text-sm font-bold">0</span>
+                <button type="button" id="child-plus" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-slate-500">小計金額</div>
+            <div id="modal-subtotal" class="text-xl font-extrabold text-orange-600"></div>
+          </div>
+          <button id="modal-add-to-cart" type="button" class="flex-1 sm:flex-none px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md transition inline-flex items-center justify-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            加入購物車
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-lg bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-cart" class="w-5 h-5 text-teal-600"></i>
+          <h3 class="font-extrabold text-lg text-slate-900">您的預訂清單</h3>
+        </div>
+        <button id="close-cart-btn" type="button" class="p-2 rounded-full hover:bg-slate-100 text-slate-500" aria-label="關閉購物車">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="space-y-3"></div>
+
+        <!-- Checkout Form (Hidden when cart is empty) -->
+        <form id="checkout-form" class="hidden space-y-5 pt-4 border-t border-slate-200">
+          <!-- Step 1: Pickup Method -->
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 mb-2.5 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs inline-flex items-center justify-center">1</span>
+              選擇取票方式
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer border-2 rounded-xl p-3 transition flex items-start gap-2.5 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
+                <input type="radio" name="pickupMethod" value="eticket" class="mt-1 accent-teal-600" checked />
+                <div>
+                  <div class="text-sm font-bold text-slate-900">台灣代發電子票</div>
+                  <div class="text-xs text-slate-500 mt-0.5">QR Code 寄至 LINE / Email</div>
+                </div>
+              </label>
+              <label class="cursor-pointer border-2 rounded-xl p-3 transition flex items-start gap-2.5 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/60 border-slate-200">
+                <input type="radio" name="pickupMethod" value="lisaspa" class="mt-1 accent-amber-600" />
+                <div>
+                  <div class="text-sm font-bold text-slate-900">越南 LISA SPA 取票</div>
+                  <div class="text-xs text-slate-500 mt-0.5">門市自取實體票・可付現</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Payment Method -->
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 mb-2.5 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs inline-flex items-center justify-center">2</span>
+              選擇付款方式
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
+                <input type="radio" name="paymentMethod" value="bank_transfer" class="accent-teal-600" checked />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">🏦 台灣銀行轉帳</span>
+              </label>
+              <label class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
+                <input type="radio" name="paymentMethod" value="line_pay" class="accent-teal-600" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">📱 LINE Pay / 街口</span>
+              </label>
+              <label class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
+                <input type="radio" name="paymentMethod" value="credit_card" class="accent-teal-600" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">💳 信用卡刷卡</span>
+              </label>
+              <label id="cash-payment-label" class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/60 border-slate-200">
+                <input type="radio" name="paymentMethod" value="cash_pickup" class="accent-amber-600" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">💵 SPA 門市付現</span>
+              </label>
+            </div>
+            <p id="cash-hint" class="hidden text-xs text-amber-700 mt-1.5">
+              💡 您已選擇「SPA 門市付現」，取票方式將自動切換為「越南 LISA SPA 店面取票」。
+            </p>
+          </div>
+
+          <!-- Step 3: Contact Info -->
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 mb-2.5 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs inline-flex items-center justify-center">3</span>
+              旅客聯絡資料（接收電子票 / 取票核對）
+            </div>
+            <div class="space-y-2.5">
+              <input id="cust-name" type="text" required placeholder="代表人姓名（建議與護照拼音一致）*" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:border-teal-500 outline-none" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="cust-phone" type="tel" required placeholder="台灣手機號碼 *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:border-teal-500 outline-none" />
+                <input id="cust-line" type="text" placeholder="LINE ID（方便即時傳票）" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:border-teal-500 outline-none" />
+              </div>
+              <input id="cust-email" type="email" required placeholder="Email 信箱（接收電子憑證）*" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:border-teal-500 outline-none" />
+              <textarea id="cust-note" rows="2" placeholder="備註（例如：班機時間、飯店名稱、是否順便預約 LISA SPA 洗髮按摩）" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:border-teal-500 outline-none"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cart-footer" class="hidden p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-600">預估總金額</span>
+          <div class="text-right">
+            <div id="cart-total-primary" class="text-xl font-extrabold text-orange-600"></div>
+            <div id="cart-total-secondary" class="text-xs text-slate-500"></div>
+          </div>
+        </div>
+        <button id="submit-order-btn" type="button" class="w-full py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-lg transition">
+          確認送出預訂訂單
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-teal-100 text-teal-600 flex items-center justify-center mb-3">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900">訂單已建立！</h3>
+        <p class="text-sm text-slate-500 mt-1">請複製以下訂單明細傳送給台灣客服 / LISA SPA 窗口完成後續出票或預約</p>
+      </div>
+
+      <div id="order-summary-box" class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2 whitespace-pre-line font-mono"></div>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <button id="copy-order-btn" type="button" class="flex-1 py-3 px-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          一鍵複製訂單明細
+        </button>
+        <button id="close-order-modal" type="button" class="py-3 px-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          完成關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-slate-900 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-xl transition"></div>
+
+  <script>
+    const VND_TO_TWD = 0.001272;
+
+    const IMAGES = {
+      hero: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_17808719400231632580.jpg",
+      vinpearl: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_16699454255636897005.jpg",
+      island: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_15476481470159618682.jpg",
+      sunset: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_15462639544489665566.jpg",
+      hotel: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_10801543577221070919.jpg"
+    };
+
+    const PRODUCTS = [
+      // --- TICKETS: Vinpearl & Grand World (14) ---
+      { id: "tk-01", category: "tickets", sub: "vinpearl", name: "VinWonders 富國島珍珠奇幻樂園｜標準門票", adultVnd: 1050000, childVnd: 800000, badge: "贈泰迪熊館", img: "images/tk-01.jpg", unitLabel: "張", desc: "暢玩越南最大主題樂園，含水上樂園、海底世界與刺激遊樂設施。", meta: "🎁 贈送泰迪熊博物館門票｜適用 2026/10/01 起" },
+      { id: "tk-02", category: "tickets", sub: "vinpearl", name: "Vinpearl Safari 富國島野生動物園｜標準門票", adultVnd: 950000, childVnd: 710000, badge: "贈泰迪熊館", img: "images/tk-02.jpg", unitLabel: "張", desc: "近距離搭乘園區巴士穿梭野生猛獸區，適合親子家庭。", meta: "🎁 贈送泰迪熊博物館門票｜60歲以上長者同兒童價" },
+      { id: "tk-03", category: "tickets", sub: "vinpearl", name: "一日雙園聯票｜VinWonders 樂園 + Safari 動物園", adultVnd: 1500000, childVnd: 1100000, badge: "熱賣推薦", img: "images/tk-03.jpg", unitLabel: "套", desc: "一天之內同時暢遊野生動物園與珍珠奇幻樂園的超值套票。", meta: "⏱️ 限同一日使用完畢" },
+      { id: "tk-04", category: "tickets", sub: "vinpearl", name: "二日雙園聯票｜VinWonders 樂園 + Safari 動物園", adultVnd: 1700000, childVnd: 1300000, badge: "贈泰迪熊館", img: "images/tk-04.jpg", unitLabel: "套", desc: "兩日內悠閒分開遊玩樂園與動物園，不用趕行程。", meta: "🎁 贈送泰迪熊博物館門票" },
+      { id: "tk-05", category: "tickets", sub: "vinpearl", name: "富國大世界 Grand World｜威尼斯貢多拉遊船票", adultVnd: 200000, childVnd: 150000, badge: "加購限定", img: "images/tk-05.jpg", unitLabel: "張", desc: "搭乘浪漫貢多拉穿梭於彩色歐風運河，感受小威尼斯風情。", meta: "⚠️ 僅限搭配其他行程或接送車加購" },
+      { id: "tk-06", category: "tickets", sub: "vinpearl", name: "富國大世界｜越南精華秀 (Tinh Hoa Việt Nam)", adultVnd: 300000, childVnd: 230000, badge: "每晚 20:15", img: "images/tk-06.jpg", unitLabel: "張", desc: "大型實景古裝歷史舞台劇，重現越南傳統文化與民俗風華。", meta: "🎭 演出時間：每晚 20:15 大型演出" },
+      { id: "tk-07", category: "tickets", sub: "vinpearl", name: "富國大世界｜泰迪熊博物館門票", adultVnd: 200000, childVnd: 150000, badge: "", img: "images/tk-07.jpg", unitLabel: "張", desc: "收藏全球各國造型泰迪熊與探險主題展區，親子拍照必去。", meta: "🕒 開放時間：14:00–21:00" },
+      { id: "tk-08", category: "tickets", sub: "vinpearl", name: "聯票｜越南精華秀 + 泰迪熊博物館", adultVnd: 450000, childVnd: 340000, badge: "二合一", img: "images/tk-08.jpg", unitLabel: "套", desc: "下午逛泰迪熊博物館、晚上看越南精華實景大秀一次滿足。", meta: "📍 地點：Grand World 富國大世界" },
+      { id: "tk-09", category: "tickets", sub: "vinpearl", name: "聯票｜威尼斯遊船 + 泰迪熊博物館", adultVnd: 300000, childVnd: 225000, badge: "二合一", img: "images/tk-09.jpg", unitLabel: "套", desc: "大世界必玩雙體驗，輕鬆打卡彩色運河與可愛泰迪熊。", meta: "📍 地點：Grand World 富國大世界" },
+      { id: "tk-10", category: "tickets", sub: "vinpearl", name: "聯票｜威尼斯遊船 + 越南精華秀", adultVnd: 400000, childVnd: 300000, badge: "二合一", img: "images/tk-10.jpg", unitLabel: "套", desc: "傍晚搭船賞夕陽運河，接續觀賞 20:15 越南精華大型演出。", meta: "📍 地點：Grand World 富國大世界" },
+      { id: "tk-11", category: "tickets", sub: "vinpearl", name: "大世界三合一｜威尼斯船 + 越南精華秀 + 泰迪熊", adultVnd: 500000, childVnd: 380000, badge: "超值三合一", img: "images/tk-11.jpg", unitLabel: "套", desc: "富國大世界三大付費景點一票全包，最划算的晚間套票。", meta: "📍 地點：Grand World 富國大世界" },
+      { id: "tk-12", category: "tickets", sub: "vinpearl", name: "VinWonders 尊榮版｜Fastpass 快速通關 + 電動車", adultVnd: 1300000, childVnd: 1050000, badge: "免排隊", img: "images/tk-12.jpg", unitLabel: "套", desc: "含珍珠奇幻樂園門票、熱門設施快速通關與園區 Buggy 電動車接駁。", meta: "⚡ 適合假日與親子省力遊園" },
+      { id: "tk-13", category: "tickets", sub: "vinpearl", name: "All In One 2日全包｜樂園 + 動物園 + 大世界", adultVnd: 2000000, childVnd: 1500000, badge: "北島全包", img: "images/tk-13.jpg", unitLabel: "套", desc: "兩日暢玩珍珠樂園、野生動物園，並含泰迪熊、威尼斯船與越南精華秀。", meta: "🏆 北島一站式最強套票" },
+      { id: "tk-14", category: "tickets", sub: "vinpearl", name: "Safari 動物園尊榮版｜贈泰迪熊 + Fastpass + 遊園車", adultVnd: 1200000, childVnd: 960000, badge: "含遊園車", img: "images/tk-14.jpg", unitLabel: "套", desc: "優先免排隊入場並包含園區 Zoo Tram 遊園車接駁，輕鬆看遍動物。", meta: "🎁 贈送泰迪熊博物館門票" },
+
+      // --- TICKETS: Sunset Town & Hon Thom Cable Car (6) ---
+      { id: "tk-15", category: "tickets", sub: "sunset", name: "太陽世界｜香島跨海纜車來回票 (含水上樂園)", adultVnd: 850000, childVnd: 700000, badge: "必搭體驗", img: "images/tk-15.jpg", unitLabel: "張", desc: "搭乘世界最長跨海三線纜車俯瞰南島絕美海景，含香島水上樂園與主題樂園。", meta: "🌉 含親吻橋參觀（100cm 以下免費）" },
+      { id: "tk-16", category: "tickets", sub: "sunset", name: "香島跨海纜車來回 + Mango 自助午餐", adultVnd: 1150000, childVnd: 900000, badge: "含自助餐", img: "images/tk-16.jpg", unitLabel: "套", desc: "來回纜車、香島水上/主題樂園，搭配 Mango 餐廳豐盛自助午餐。", meta: "🍽️ 自助餐供餐時段：11:00–14:30" },
+      { id: "tk-17", category: "tickets", sub: "sunset", name: "日落小鎮｜親吻橋 (Kiss Bridge) 參觀門票", adultVnd: 100000, childVnd: 100000, badge: "均一價", img: "images/tk-17.jpg", unitLabel: "張", desc: "富國島地標級打卡景點，於夕陽時分漫步海上雙弧拱橋。", meta: "🌅 入場時段：17:00–18:45 或 20:30 後（成人兒童均一價）" },
+      { id: "tk-18", category: "tickets", sub: "sunset", name: "海洋之吻大秀 (Kiss of the Sea)｜雙人優惠每人價", adultVnd: 750000, childVnd: 750000, badge: "雙人優惠", img: "images/tk-18.jpg", unitLabel: "張", desc: "結合水幕、雷射、火舞與煙火的震撼海上多媒體大秀。", meta: "💑 購買雙人套票時每人價格（均含親吻橋）" },
+      { id: "tk-19", category: "tickets", sub: "sunset", name: "香島纜車單程 + Mango 自助午餐 + 樂園", adultVnd: 1070000, childVnd: 800000, badge: "彈性套票", img: "images/tk-19.jpg", unitLabel: "套", desc: "適合搭配跳島船去纜車回（或纜車去船回）的單程套票，含水上樂園與自助餐。", meta: "🍽️ Mango 自助餐 11:00–14:30" },
+      { id: "tk-20", category: "tickets", sub: "sunset", name: "香島｜Mango 餐廳自助午餐券", adultVnd: 390000, childVnd: 290000, badge: "純餐券", img: "images/tk-20.jpg", unitLabel: "張", desc: "香島園區內高人氣自助餐廳，提供越式與多國料理吃到飽。", meta: "🕒 用餐時段：11:00–14:30" },
+
+      // --- TICKETS: Night Shows & Bavaria (6) ---
+      { id: "tk-21", category: "tickets", sub: "nightshow", name: "海洋交響曲 (Symphony of the Sea) 夜間大秀", adultVnd: 660000, childVnd: 660000, badge: "水上煙火", img: "images/tk-21.jpg", unitLabel: "張", desc: "水上摩托車特技與高空煙火秀，於親吻橋區域觀賞。", meta: "🎆 均一價｜觀賞區：親吻橋區域" },
+      { id: "tk-22", category: "tickets", sub: "nightshow", name: "雙秀套票｜海洋交響曲 + 海洋之吻", adultVnd: 1200000, childVnd: 1200000, badge: "雙秀合購", img: "images/tk-22.jpg", unitLabel: "套", desc: "一晚連看兩場日落小鎮最具代表性的海上聲光煙火大秀。", meta: "🎭 均一價｜最受情侶與攝影玩家喜愛" },
+      { id: "tk-23", category: "tickets", sub: "nightshow", name: "Chill Show｜海洋交響曲 + 池畔點心飲品", adultVnd: 700000, childVnd: 700000, badge: "池畔視野", img: "images/tk-23.jpg", unitLabel: "套", desc: "於 Sunset 海灘池畔舒適座位區享用點心，同時欣賞海洋交響曲演出。", meta: "🍹 均一價｜含池畔點心" },
+      { id: "tk-24", category: "tickets", sub: "nightshow", name: "Dinner Show｜海洋交響曲 + 精緻晚餐無限暢飲", adultVnd: 1000000, childVnd: 1000000, badge: "含晚餐暢飲", img: "images/tk-24.jpg", unitLabel: "套", desc: "邊享用海濱晚餐套餐與無限暢飲飲品，邊近距離欣賞夜間水上大秀。", meta: "🍽️ 均一價｜含晚餐套餐與無限暢飲" },
+      { id: "tk-25", category: "tickets", sub: "nightshow", name: "Night Paradise｜雙秀 + 晚餐 + 無限暢飲", adultVnd: 1650000, childVnd: 1650000, badge: "夜晚全包", img: "images/tk-25.jpg", unitLabel: "套", desc: "海洋之吻 + 海洋交響曲雙秀門票，搭配精緻晚餐與飲品無限暢飲。", meta: "✨ 均一價｜日落小鎮尊榮夜生活" },
+      { id: "tk-26", category: "tickets", sub: "nightshow", name: "Sun Paradise｜日落小鎮 + 香島兩日全包套票", adultVnd: 2550000, childVnd: 2250000, badge: "南島旗艦", img: "images/tk-26.jpg", unitLabel: "套", desc: "兩日全包：香島纜車 + Mango 自助餐 + 海洋之吻 + 海洋交響曲 + 晚餐 + 飲品。", meta: "👑 南島最強兩日全包方案" },
+
+      // --- TOURS (12) ---
+      { id: "tr-01", category: "tours", sub: "group", name: "富國島黃昏日落與夜間釣墨魚拼團體驗", adultVnd: 100000, childVnd: 850000, badge: "每日拼團", img: "images/tr-01.jpg", unitLabel: "位", desc: "傍晚出海欣賞海上落日、體驗傳統釣墨魚並於船上享用新鮮料理。", meta: "⏰ 16:30–20:30｜釣魚船 + 接駁車（價格依官網即時標示確認）" },
+      { id: "tr-02", category: "tours", sub: "group", name: "Blue Waves 帆船海上巡禮（5 種航程可選）", adultVnd: 1090000, childVnd: 545000, badge: "5種方案", img: "images/tr-02.jpg", unitLabel: "位", desc: "提供 1 小時日落航行至 8 小時三島（Đồi Mồi、Hòn Bàng、Hòn Chuột）浮潛含午餐方案。", meta: "⛵ 1h–8h｜1m以下免費，1–1.4m或12歲以下50%" },
+      { id: "tr-03", category: "tours", sub: "group", name: "北島蔚藍海之旅 (Sắc xanh Bắc đảo)", adultVnd: 1100000, childVnd: 950000, badge: "每日拼團", img: "images/tr-03.jpg", unitLabel: "位", desc: "沿著長灘 Bãi Dài 乘船出海、浮潛探索珊瑚礁並享用當地風味餐點。", meta: "⏰ 09:00–14:00 或 12:30–17:30｜鐵船 + 接駁車" },
+      { id: "tr-04", category: "tours", sub: "private", name: "Nautilus 遊艇與雲腿島天堂私人包團", adultVnd: 1700000, childVnd: 1700000, badge: "VIP 包團", img: "images/tr-04.jpg", unitLabel: "位", desc: "從 Mây Rút 細白沙灘玩到海上 Nautilus 娛樂遊艇的專屬私人一日遊。", meta: "⏰ 08:15–17:15｜4位起私人包團（專車+快艇+遊艇）" },
+      { id: "tr-05", category: "tours", sub: "private", name: "北島金色日落私人船隻包團", adultVnd: 1100000, childVnd: 1100000, badge: "VIP 包團", img: "images/tr-05.jpg", unitLabel: "位", desc: "搭乘私人包船獨享富國島北部金色海面夕陽時光。", meta: "⏰ 16:00–18:30｜4位起私人包團" },
+      { id: "tr-06", category: "tours", sub: "private", name: "探索北富國三座原始島嶼｜私人快艇", adultVnd: 1190000, childVnd: 1190000, badge: "2–20位包船", img: "images/tr-06.jpg", unitLabel: "位", desc: "專屬私人快艇前往北富國三座秘境島嶼，每個浮潛點停留約 1 小時。", meta: "⏰ 08:30–12:30｜適合親友小團體包船" },
+      { id: "tr-07", category: "tours", sub: "private", name: "敞篷吉普車挑戰｜尋找海星王國 (HOT)", adultVnd: 2200000, childVnd: 2200000, badge: "🔥 HOT 人氣", img: "images/tr-07.jpg", unitLabel: "位", desc: "搭乘超帥氣私人敞篷 Jeep 穿梭秘境前往海星沙灘打卡，可加價升級 Safari VIP。", meta: "⏰ 09:30 / 14:00 出發｜私人敞篷吉普車" },
+      { id: "tr-08", category: "tours", sub: "private", name: "富國島活遺產文化之旅｜私人專車包團", adultVnd: 1050000, childVnd: 1050000, badge: "VIP 包團", img: "images/tr-08.jpg", unitLabel: "位", desc: "走訪蜂蜜園、胡椒園、Mini Zoo、絲綢坊與欣賞珍貴富國脊背犬表演。", meta: "⏰ 08:15–16:00｜2位起私人專車" },
+      { id: "tr-09", category: "tours", sub: "private", name: "森林與海洋秘境雙體驗｜私人包團", adultVnd: 1400000, childVnd: 1400000, badge: "VIP 包團", img: "images/tr-09.jpg", unitLabel: "位", desc: "上午探訪 Mini Zoo 接觸自然，下午登上 Nautilus 遊艇享受海上假期。", meta: "⏰ 10:00–17:30｜2位起（專車+快艇+遊艇）" },
+      { id: "tr-10", category: "tours", sub: "private", name: "南島大魚征服戰｜私人海釣體驗", adultVnd: 1600000, childVnd: 1600000, badge: "海釣玩家", img: "images/tr-10.jpg", unitLabel: "位", desc: "與在地經驗豐富的漁民一同搭乘私人釣魚船，挑戰南島深海大魚。", meta: "⏰ 05:30–14:00 或 14:00–19:00｜2位起私人釣船" },
+      { id: "tr-11", category: "tours", sub: "private", name: "從傳統工藝到 Nautilus 地平線｜私人一日遊", adultVnd: 1850000, childVnd: 1850000, badge: "VIP 包團", img: "images/tr-11.jpg", unitLabel: "位", desc: "結合富國傳統工藝村、脊背犬體驗與 Nautilus 海上遊艇的深度私人行程。", meta: "⏰ 09:00–16:00｜4位起（專車+快艇+遊艇）" },
+      { id: "tr-12", category: "tours", sub: "private", name: "日落小鎮奇幻之夜｜私人 VIP 全包團", adultVnd: 2700000, childVnd: 2700000, badge: "VIP 包團", img: "images/tr-12.jpg", unitLabel: "位", desc: "私人專車接送＋香島來回纜車＋親吻橋日落＋兩場夜間大型煙火秀。", meta: "⏰ 14:00 起｜4位起私人包團" },
+
+      // --- HOTELS (9) ---
+      { id: "ht-01", category: "hotels", sub: "phuquoc", name: "Best Western Premier Sonasea Phú Quốc (5★)", adultVnd: 1900000, childVnd: 1900000, badge: "5星高CP值", img: "images/ht-01.jpg", unitLabel: "晚", desc: "位於長灘 Bãi Trường，擁有富國島最長景觀泳池，共 7 種房型可選。", meta: "🍳 含自助早餐・機場接駁巴士" },
+      { id: "ht-02", category: "hotels", sub: "phuquoc", name: "InterContinental Phú Quốc Long Beach Resort (5★)", adultVnd: 5370000, childVnd: 5370000, badge: "洲際奢華", img: "images/ht-02.jpg", unitLabel: "晚", desc: "富國島指標性五星海濱度假村，高空酒吧與私人海灘，6 種房型。", meta: "🍳 含早餐・Club Lounge 禮遇・專車機場接送" },
+      { id: "ht-03", category: "hotels", sub: "phuquoc", name: "Sheraton Phú Quốc Resort (5★)", adultVnd: 2082000, childVnd: 2082000, badge: "北島樂園首選", img: "images/ht-03.jpg", unitLabel: "晚", desc: "緊鄰 VinWonders 與 Safari，歐式宮廷建築與海景泳池，6 種房型。", meta: "🍳 含自助早餐・定時機場接送・VinWonders 接駁車" },
+      { id: "ht-04", category: "hotels", sub: "vietnam", name: "InterContinental Đà Nẵng Sun Peninsula Resort (5★)", adultVnd: 11700000, childVnd: 11700000, badge: "峴港頂級", img: "images/ht-04.jpg", unitLabel: "晚", desc: "山茶半島世界級山海度假村，2 種頂級房型可選。", meta: "🍳 含頂級自助早餐・Nam Tram 纜車・私人海灘" },
+      { id: "ht-05", category: "hotels", sub: "vietnam", name: "Hotel de la Coupole - MGallery Sa Pa (5★)", adultVnd: 3500000, childVnd: 3500000, badge: "沙壩法式", img: "images/ht-05.jpg", unitLabel: "晚", desc: "大師級法式復古宮廷設計，含室內溫水泳池與健身房。", meta: "🍳 含 Chic 餐廳自助早餐・溫水泳池" },
+      { id: "ht-06", category: "hotels", sub: "vietnam", name: "Six Senses Côn Đảo (5★)", adultVnd: 20600000, childVnd: 20600000, badge: "六善別墅", img: "images/ht-06.jpg", unitLabel: "晚", desc: "崑崙島兩層式私人無邊際泳池海濱別墅，極致隱私體驗。", meta: "✈️ 含崑崙機場來回接送・每日早餐" },
+      { id: "ht-07", category: "hotels", sub: "overseas", name: "The Peninsula Bangkok 曼谷半島酒店 (5★)", adultVnd: 6350000, childVnd: 6350000, badge: "曼谷河畔", img: "images/ht-07.jpg", unitLabel: "晚", desc: "昭披耶河畔經典五星酒店，獨立客廳與私人接駁船前往 IconSiam。", meta: "🍳 含自助早餐・IconSiam 私人接駁船" },
+      { id: "ht-08", category: "hotels", sub: "overseas", name: "Orchard Hotel Singapore 新加坡烏節大酒店 (5★)", adultVnd: 4400000, childVnd: 4400000, badge: "新加坡市中心", img: "images/ht-08.jpg", unitLabel: "晚", desc: "位於烏節路精華地段，含 Premier Club Lounge 禮遇。", meta: "🍸 含早餐、下午茶與晚間雞尾酒" },
+      { id: "ht-09", category: "hotels", sub: "vietnam", name: "Amanoi Resort Vĩnh Hy 安縵諾怡 (6★)", adultVnd: 24500000, childVnd: 24500000, badge: "6星頂級安縵", img: "images/ht-09.jpg", unitLabel: "晚", desc: "越南最頂級六星級隱世度假村，含金蘭機場私人專車接送。", meta: "🚗 含金蘭機場專車來回・每日早茶下午茶・水上運動" },
+
+      // --- CARS & TRANSFERS (12) ---
+      { id: "cr-01", category: "cars", sub: "7seat", name: "富國島機場接送｜7人座專車（含司機）", adultVnd: 350000, childVnd: 350000, badge: "🔥 HOT", img: "images/cr-01.jpg", unitLabel: "趟", desc: "可載 4 件大行李 + 3 件手提行李，依飯店區域共 6 條路線。", meta: "✈️ 舉牌接機・專車直達飯店" },
+      { id: "cr-02", category: "cars", sub: "16seat", name: "富國島機場接送｜16人座中巴（含司機）", adultVnd: 550000, childVnd: 550000, badge: "團體首選", img: "images/cr-02.jpg", unitLabel: "趟", desc: "寬敞行李廂空間，適合家族或親友團共乘，共 6 條路線。", meta: "✈️ 舉牌接機・舒適大空間" },
+      { id: "cr-03", category: "cars", sub: "7seat", name: "富國島一日包車｜7人座專車（含司機）", adultVnd: 960000, childVnd: 960000, badge: "17條路線", img: "images/cr-03.jpg", unitLabel: "台/日", desc: "自由安排北島、中島或南島一日行程，不併車最自在。", meta: "🚗 含油資與司機服務費" },
+      { id: "cr-04", category: "cars", sub: "16seat", name: "富國島一日包車｜16人座中巴（含司機）", adultVnd: 1200000, childVnd: 1200000, badge: "17條路線", img: "images/cr-04.jpg", unitLabel: "台/日", desc: "多人出遊包車一日遊首選，冷氣強、空間大。", meta: "🚐 含油資與司機服務費" },
+      { id: "cr-05", category: "cars", sub: "7seat", name: "碼頭 / 快艇港口接送｜7人座專車", adultVnd: 200000, childVnd: 200000, badge: "12條路線", img: "images/cr-05.jpg", unitLabel: "趟", desc: "飯店往返 An Thới 或各跳島碼頭專車接送。", meta: "⚓ 準時接駁不誤船班" },
+      { id: "cr-06", category: "cars", sub: "16seat", name: "碼頭 / 快艇港口接送｜16人座中巴", adultVnd: 300000, childVnd: 300000, badge: "12條路線", img: "images/cr-06.jpg", unitLabel: "趟", desc: "團體飯店往返跳島港口接送服務。", meta: "⚓ 準時接駁不誤船班" },
+      { id: "cr-07", category: "cars", sub: "7seat", name: "陽東鎮市區 / 富國夜市接送｜7人座專車", adultVnd: 400000, childVnd: 400000, badge: "5條路線", img: "images/cr-07.jpg", unitLabel: "趟", desc: "晚上逛陽東夜市、吃海鮮或前往 LISA SPA 輕鬆來回。", meta: "🌙 夜間用車安心免叫車" },
+      { id: "cr-08", category: "cars", sub: "16seat", name: "陽東鎮市區 / 富國夜市接送｜16人座中巴", adultVnd: 600000, childVnd: 600000, badge: "5條路線", img: "images/cr-08.jpg", unitLabel: "趟", desc: "多人同遊夜市或餐廳聚餐專車接送。", meta: "🌙 夜間用車安心免叫車" },
+      { id: "cr-09", category: "cars", sub: "7seat", name: "富國島半日包車遊｜7人座專車", adultVnd: 500000, childVnd: 500000, badge: "2條路線", img: "images/cr-09.jpg", unitLabel: "台", desc: "適合紅眼班機銜接、或單純半天市區採買與按摩行程。", meta: "⏱️ 彈性半日專車" },
+      { id: "cr-10", category: "cars", sub: "16seat", name: "富國島半日包車遊｜16人座中巴", adultVnd: 700000, childVnd: 700000, badge: "2條路線", img: "images/cr-10.jpg", unitLabel: "台", desc: "團體半日市區觀光或接送銜接。", meta: "⏱️ 彈性半日專車" },
+      { id: "cr-11", category: "cars", sub: "7seat", name: "富國島全島環島包車｜7人座專車", adultVnd: 1450000, childVnd: 1450000, badge: "6條路線", img: "images/cr-11.jpg", unitLabel: "台/日", desc: "從北島玩到南島的全日跨區環島包車服務。", meta: "🗺️ 跨區全島暢行" },
+      { id: "cr-12", category: "cars", sub: "16seat", name: "富國島全島環島包車｜16人座中巴", adultVnd: 1850000, childVnd: 1850000, badge: "6條路線", img: "images/cr-12.jpg", unitLabel: "台/日", desc: "大家族從北島玩到南島的全日跨區環島包車。", meta: "🗺️ 跨區全島暢行" }
+    ];
+
+    // App State
+    let state = {
+      currency: "TWD",
+      activeCategory: "all",
+      activeSubFilter: "all",
+      searchQuery: "",
+      cart: [],
+      modalProduct: null,
+      modalAdultQty: 1,
+      modalChildQty: 0
+    };
+
+    try {
+      const savedCurr = localStorage.getItem("pq_currency");
+      if (savedCurr === "TWD" || savedCurr === "VND") state.currency = savedCurr;
+      const savedCart = localStorage.getItem("pq_cart");
+      if (savedCart) {
+        const parsed = JSON.parse(savedCart);
+        if (Array.isArray(parsed)) state.cart = parsed;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("pq_currency", state.currency);
+        localStorage.setItem("pq_cart", JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function vndToTwd(vnd) {
+      return Math.round(vnd * VND_TO_TWD);
+    }
+
+    function formatPrice(vnd) {
+      if (state.currency === "TWD") {
+        return `NT$${vndToTwd(vnd).toLocaleString("zh-TW")}`;
+      }
+      return `${vnd.toLocaleString("vi-VN")}₫`;
+    }
+
+    function formatSecondaryPrice(vnd) {
+      if (state.currency === "TWD") {
+        return `約 ${vnd.toLocaleString("vi-VN")}₫`;
+      }
+      return `約 NT$${vndToTwd(vnd).toLocaleString("zh-TW")}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        tickets: "遊樂設施套票",
+        tours: "跳島與包團行程",
+        hotels: "飯店與度假村",
+        cars: "機場接送與包車"
+      };
+      return map[cat] || "精選商品";
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return PRODUCTS.filter((p) => {
+        if (state.activeCategory !== "all" && p.category !== state.activeCategory) return false;
+        if (state.activeSubFilter !== "all" && p.sub !== state.activeSubFilter) return false;
+        if (q) {
+          const hay = (p.name + " " + p.desc + " " + p.meta + " " + p.badge).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSubFilters() {
+      const bar = document.getElementById("subfilter-bar");
+      const policyBanner = document.getElementById("ticket-policy-banner");
+      let options = null;
+
+      if (state.activeCategory === "tickets") {
+        options = [
+          { id: "all", label: "全部票券 (26)" },
+          { id: "vinpearl", label: "Vinpearl · 富國大世界 (14)" },
+          { id: "sunset", label: "太陽世界 · 香島纜車 & 親吻橋 (6)" },
+          { id: "nightshow", label: "夜間煙火大秀 · Bavaria (6)" }
+        ];
+        policyBanner.classList.remove("hidden");
+      } else {
+        policyBanner.classList.add("hidden");
+      }
+
+      if (state.activeCategory === "tours") {
+        options = [
+          { id: "all", label: "全部行程 (12)" },
+          { id: "group", label: "每日標準拼團 (3)" },
+          { id: "private", label: "VIP 私人包團 / 包船 (9)" }
+        ];
+      }
+
+      if (state.activeCategory === "cars") {
+        options = [
+          { id: "all", label: "全部車型 (12)" },
+          { id: "7seat", label: "7人座專車 (6)" },
+          { id: "16seat", label: "16人座中巴 (6)" }
+        ];
+      }
+
+      if (!options) {
+        bar.classList.add("hidden");
+        bar.innerHTML = "";
+        return;
+      }
+
+      bar.classList.remove("hidden");
+      bar.innerHTML = options.map((opt) => {
+        const active = state.activeSubFilter === opt.id;
+        return `<button type="button" data-sub="${opt.id}" class="sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+          active
+            ? "bg-teal-100 text-teal-800 border border-teal-300"
+            : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+        }">${opt.label}</button>`;
+      }).join("");
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      document.getElementById("result-count").textContent = `顯示 ${list.length} 項精選商品`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = list.map((p) => {
+        const hasChildDiff = p.adultVnd !== p.childVnd;
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-teal-300 transition flex flex-col">
+            <div class="relative h-48 bg-slate-100 overflow-hidden group cursor-pointer open-product-trigger" data-id="${p.id}">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-white shadow">${p.badge}</span>` : ""}
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/60 text-white backdrop-blur-sm">
+                ${getCategoryLabel(p.category)}
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug line-clamp-2 cursor-pointer hover:text-teal-700 open-product-trigger" data-id="${p.id}">
+                ${p.name}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 flex-1">${p.desc}</p>
+              <div class="mt-2.5 text-[11px] text-teal-700 font-medium bg-teal-50/70 px-2.5 py-1 rounded-lg truncate">
+                ${p.meta}
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400">
+                    ${hasChildDiff ? "成人價" : (p.category === "hotels" ? "每晚起" : "優惠價")}
+                  </div>
+                  <div class="text-lg font-extrabold text-orange-600 leading-tight">
+                    ${formatPrice(p.adultVnd)}
+                    <span class="text-xs font-normal text-slate-400">/${p.unitLabel}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400">${formatSecondaryPrice(p.adultVnd)}</div>
+                </div>
+                <button type="button" class="open-product-trigger px-4 py-2 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shrink-0" data-id="${p.id}">
+                  選擇方案
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateCurrencyButtons() {
+      const btnTwd = document.getElementById("btn-curr-twd");
+      const btnVnd = document.getElementById("btn-curr-vnd");
+      if (state.currency === "TWD") {
+        btnTwd.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold transition bg-white text-teal-900 shadow-sm";
+        btnVnd.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold transition text-teal-100 hover:text-white";
+      } else {
+        btnVnd.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold transition bg-white text-teal-900 shadow-sm";
+        btnTwd.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold transition text-teal-100 hover:text-white";
+      }
+    }
+
+    function updateCategoryTabs() {
+      document.querySelectorAll(".cat-tab").forEach((btn) => {
+        const isAct = btn.dataset.cat === state.activeCategory;
+        btn.className = isAct
+          ? "cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-teal-600 text-white shadow-sm"
+          : "cat-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:border-teal-400";
+      });
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      state.modalProduct = p;
+      state.modalAdultQty = 1;
+      state.modalChildQty = 0;
+
+      document.getElementById("modal-img").src = p.img;
+      document.getElementById("modal-img").alt = p.name;
+      const badgeEl = document.getElementById("modal-badge");
+      if (p.badge) {
+        badgeEl.textContent = p.badge;
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+      document.getElementById("modal-category-label").textContent = getCategoryLabel(p.category);
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-desc").textContent = p.desc;
+      document.getElementById("modal-meta").textContent = p.meta;
+
+      const today = new Date();
+      today.setDate(today.getDate() + 3);
+      document.getElementById("modal-date").value = today.toISOString().split("T")[0];
+
+      const hasChildDiff = p.adultVnd !== p.childVnd;
+      const childBox = document.getElementById("modal-child-box");
+      if (hasChildDiff) {
+        childBox.classList.remove("hidden");
+        document.getElementById("modal-adult-label").textContent = "成人";
+        document.getElementById("modal-child-price").textContent = formatPrice(p.childVnd);
+      } else {
+        childBox.classList.add("hidden");
+        document.getElementById("modal-adult-label").textContent = p.category === "hotels" ? "入住晚數 / 間" : (p.category === "cars" ? "預訂數量" : "人數 / 張數");
+      }
+      document.getElementById("modal-adult-price").textContent = formatPrice(p.adultVnd);
+
+      updateModalSubtotal();
+      const modal = document.getElementById("product-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      state.modalProduct = null;
+    }
+
+    function updateModalSubtotal() {
+      const p = state.modalProduct;
+      if (!p) return;
+      document.getElementById("adult-qty-val").textContent = state.modalAdultQty;
+      document.getElementById("child-qty-val").textContent = state.modalChildQty;
+      const totalVnd = state.modalAdultQty * p.adultVnd + state.modalChildQty * p.childVnd;
+      document.getElementById("modal-subtotal").textContent = formatPrice(totalVnd);
+    }
+
+    function renderCart() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.adultQty + item.childQty, 0);
+      document.getElementById("cart-badge").textContent = totalCount;
+
+      const container = document.getElementById("cart-items-container");
+      const form = document.getElementById("checkout-form");
+      const footer = document.getElementById("cart-footer");
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10">
+            <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-700">購物車目前是空的</p>
+            <p class="text-xs text-slate-500 mt-1">快去挑選富國島門票、行程或飯店吧！</p>
+          </div>
+        `;
+        form.classList.add("hidden");
+        footer.classList.add("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      form.classList.remove("hidden");
+      footer.classList.remove("hidden");
+
+      let totalVnd = 0;
+      container.innerHTML = state.cart.map((item, idx) => {
+        const itemVnd = item.adultQty * item.adultVnd + item.childQty * item.childVnd;
+        totalVnd += itemVnd;
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-bold text-slate-900 truncate">${item.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">
+                日期：${item.travelDate || "待確認"} ・
+                ${item.adultQty > 0 ? `成人/份 × ${item.adultQty}` : ""}
+                ${item.childQty > 0 ? ` ・ 兒童 × ${item.childQty}` : ""}
+              </div>
+              <div class="text-sm font-extrabold text-orange-600 mt-1">${formatPrice(itemVnd)}</div>
+            </div>
+            <button type="button" class="remove-cart-item text-slate-400 hover:text-rose-600 p-1" data-idx="${idx}" aria-label="移除商品">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total-primary").textContent = formatPrice(totalVnd);
+      document.getElementById("cart-total-secondary").textContent = formatSecondaryPrice(totalVnd);
+      lucide.createIcons();
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById("cart-drawer").classList.remove("hidden");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cart-drawer").classList.add("hidden");
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("已複製訂單明細！");
+        }).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製訂單明細！");
+      } catch (e) {
+        showToast("請手動選取複製明細");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event Listeners
+    document.getElementById("btn-curr-twd").addEventListener("click", () => {
+      state.currency = "TWD";
+      saveState();
+      updateCurrencyButtons();
+      renderProducts();
+      renderCart();
+      if (state.modalProduct) {
+        document.getElementById("modal-adult-price").textContent = formatPrice(state.modalProduct.adultVnd);
+        document.getElementById("modal-child-price").textContent = formatPrice(state.modalProduct.childVnd);
+        updateModalSubtotal();
+      }
+    });
+
+    document.getElementById("btn-curr-vnd").addEventListener("click", () => {
+      state.currency = "VND";
+      saveState();
+      updateCurrencyButtons();
+      renderProducts();
+      renderCart();
+      if (state.modalProduct) {
+        document.getElementById("modal-adult-price").textContent = formatPrice(state.modalProduct.adultVnd);
+        document.getElementById("modal-child-price").textContent = formatPrice(state.modalProduct.childVnd);
+        updateModalSubtotal();
+      }
+    });
+
+    document.getElementById("category-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-tab");
+      if (!btn) return;
+      state.activeCategory = btn.dataset.cat;
+      state.activeSubFilter = "all";
+      updateCategoryTabs();
+      renderSubFilters();
+      renderProducts();
+    });
+
+    document.getElementById("subfilter-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".sub-btn");
+      if (!btn) return;
+      state.activeSubFilter = btn.dataset.sub;
+      renderSubFilters();
+      renderProducts();
+    });
+
+    document.querySelectorAll(".quick-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeCategory = btn.dataset.quickCat;
+        state.activeSubFilter = "all";
+        updateCategoryTabs();
+        renderSubFilters();
+        renderProducts();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById("search-input").value = val;
+      document.getElementById("mobile-search-input").value = val;
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (val.trim()) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
+      renderProducts();
+    }
+
+    document.getElementById("search-input").addEventListener("input", (e) => handleSearch(e.target.value));
+    document.getElementById("mobile-search-input").addEventListener("input", (e) => handleSearch(e.target.value));
+    document.getElementById("clear-search-btn").addEventListener("click", () => handleSearch(""));
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      state.activeCategory = "all";
+      state.activeSubFilter = "all";
+      handleSearch("");
+      updateCategoryTabs();
+      renderSubFilters();
+      renderProducts();
+    });
+
+    document.getElementById("product-grid").addEventListener("click", (e) => {
+      const trigger = e.target.closest(".open-product-trigger");
+      if (trigger) openProductModal(trigger.dataset.id);
+    });
+
+    document.getElementById("close-product-modal").addEventListener("click", closeProductModal);
+    document.getElementById("product-modal").addEventListener("click", (e) => {
+      if (e.target.id === "product-modal") closeProductModal();
+    });
+
+    document.getElementById("adult-minus").addEventListener("click", () => {
+      if (state.modalAdultQty > 0 && (state.modalAdultQty + state.modalChildQty > 1)) {
+        state.modalAdultQty--;
+        updateModalSubtotal();
+      }
+    });
+    document.getElementById("adult-plus").addEventListener("click", () => {
+      state.modalAdultQty++;
+      updateModalSubtotal();
+    });
+    document.getElementById("child-minus").addEventListener("click", () => {
+      if (state.modalChildQty > 0 && (state.modalAdultQty + state.modalChildQty > 1)) {
+        state.modalChildQty--;
+        updateModalSubtotal();
+      }
+    });
+    document.getElementById("child-plus").addEventListener("click", () => {
+      state.modalChildQty++;
+      updateModalSubtotal();
+    });
+
+    document.getElementById("modal-add-to-cart").addEventListener("click", () => {
+      const p = state.modalProduct;
+      if (!p) return;
+      const travelDate = document.getElementById("modal-date").value;
+      state.cart.push({
+        id: p.id,
+        name: p.name,
+        adultQty: state.modalAdultQty,
+        childQty: p.adultVnd !== p.childVnd ? state.modalChildQty : 0,
+        adultVnd: p.adultVnd,
+        childVnd: p.childVnd,
+        travelDate
+      });
+      saveState();
+      renderCart();
+      closeProductModal();
+      showToast("已加入購物車！");
+    });
+
+    document.getElementById("open-cart-btn").addEventListener("click", openCartDrawer);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCartDrawer);
+    document.getElementById("cart-backdrop").addEventListener("click", closeCartDrawer);
+
+    document.getElementById("cart-items-container").addEventListener("click", (e) => {
+      const btn = e.target.closest(".remove-cart-item");
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.idx, 10);
+      state.cart.splice(idx, 1);
+      saveState();
+      renderCart();
+      showToast("已移除該項目");
+    });
+
+    // Sync pickup & cash payment rule
+    document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        const hint = document.getElementById("cash-hint");
+        if (e.target.value === "cash_pickup") {
+          document.querySelector('input[name="pickupMethod"][value="lisaspa"]').checked = true;
+          hint.classList.remove("hidden");
+        } else {
+          hint.classList.add("hidden");
+        }
+      });
+    });
+
+    document.getElementById("submit-order-btn").addEventListener("click", () => {
+      const form = document.getElementById("checkout-form");
+      if (!form.reportValidity()) return;
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const line = document.getElementById("cust-line").value.trim() || "未填寫";
+      const email = document.getElementById("cust-email").value.trim();
+      const note = document.getElementById("cust-note").value.trim() || "無";
+
+      const pickupVal = document.querySelector('input[name="pickupMethod"]:checked').value;
+      const paymentVal = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+      const pickupText = pickupVal === "lisaspa"
+        ? "越南 LISA SPA 店面現場取票（支援越式洗髮/按摩預約）"
+        : "台灣代發官方電子票 (QR Code 寄送 LINE / Email)";
+
+      const payMap = {
+        bank_transfer: "台灣銀行轉帳 / ATM 匯款",
+        line_pay: "LINE Pay / 街口支付",
+        credit_card: "信用卡線上刷卡",
+        cash_pickup: "越南 LISA SPA 門市現金付款"
+      };
+
+      const orderId = "PQ" + Date.now().toString().slice(-6);
+      let totalVnd = 0;
+      const itemsText = state.cart.map((item, i) => {
+        const subVnd = item.adultQty * item.adultVnd + item.childQty * item.childVnd;
+        totalVnd += subVnd;
+        const qtyStr = item.childQty > 0
+          ? `成人×${item.adultQty}, 兒童×${item.childQty}`
+          : `數量×${item.adultQty}`;
+        return `${i + 1}. ${item.name}\n   日期：${item.travelDate}｜${qtyStr}｜NT$${vndToTwd(subVnd).toLocaleString("zh-TW")} (${subVnd.toLocaleString("vi-VN")}₫)`;
+      }).join("\n");
+
+      const summary = [
+        `【富國島玩家｜訂單編號 #${orderId}】`,
+        `代表人：${name}`,
+        `手機：${phone}｜LINE：${line}`,
+        `Email：${email}`,
+        `取票方式：${pickupText}`,
+        `付款方式：${payMap[paymentVal]}`,
+        `--- 預訂項目 ---`,
+        itemsText,
+        `--- 金額總計 ---`,
+        `NT$${vndToTwd(totalVnd).toLocaleString("zh-TW")}（約 ${totalVnd.toLocaleString("vi-VN")}₫）`,
+        `備註：${note}`
+      ].join("\n");
+
+      window._lastOrderSummary = summary;
+      document.getElementById("order-summary-box").textContent = summary;
+
+      state.cart = [];
+      saveState();
+      renderCart();
+      closeCartDrawer();
+
+      const om = document.getElementById("order-modal");
+      om.classList.remove("hidden");
+      om.classList.add("flex");
+    });
+
+    document.getElementById("copy-order-btn").addEventListener("click", () => {
+      if (window._lastOrderSummary) copyTextToClipboard(window._lastOrderSummary);
+    });
+
+    document.getElementById("close-order-modal").addEventListener("click", () => {
+      const om = document.getElementById("order-modal");
+      om.classList.add("hidden");
+      om.classList.remove("flex");
+    });
+
+    // Init
+    updateCurrencyButtons();
+    updateCategoryTabs();
+    renderSubFilters();
+    renderProducts();
+    renderCart();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
