@@ -37,7 +37,7 @@
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-teal-200">
           <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-          越南客服專線：+84 978 003 115
+          越南客服專線：+84 328 915 685
         </span>
       </div>
       <div class="flex items-center gap-3">
@@ -134,7 +134,7 @@
           富國島玩透透：<br class="sm:hidden" />樂園套票、跳島、飯店一次訂齊
         </h1>
         <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed">
-          支援 <strong class="text-white">台灣代發電子票 (QR Code)</strong> 快速入園，也可選擇於越南自有門市 <strong class="text-amber-300">LISA SPA 現場取票／付現</strong>，付款支援台幣轉帳、LINE Pay、信用卡與越南現金！
+          支援 <strong class="text-white">台灣代發電子票 (QR Code)</strong> 快速入園，也可選擇於越南自有門市 <strong class="text-amber-300">LISA SPA 現場取票／付現</strong>，付款支援台灣銀行轉帳與 LISA SPA 門市現金付款！
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3">
@@ -182,7 +182,7 @@
         </div>
         <div>
           <div class="text-sm font-bold text-slate-900">多元台越付款方式</div>
-          <div class="text-xs text-slate-500">台幣轉帳 / LINE Pay / 刷卡 / 付現</div>
+          <div class="text-xs text-slate-500">台幣銀行轉帳 / SPA 門市付現</div>
         </div>
       </div>
       <div class="flex items-center gap-3">
@@ -298,18 +298,10 @@
           <i data-lucide="wallet" class="w-5 h-5 text-teal-600"></i>
           支援付款方式（結帳時可自由選擇）
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div class="font-bold text-sm text-slate-900">🏦 台灣銀行轉帳 / ATM</div>
             <div class="text-xs text-slate-500 mt-1">台幣直接匯款，零海外刷卡手續費</div>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-sm text-slate-900">📱 LINE Pay / 街口支付</div>
-            <div class="text-xs text-slate-500 mt-1">台灣常用行動支付，掃碼快速結帳</div>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-sm text-slate-900">💳 信用卡線上刷卡</div>
-            <div class="text-xs text-slate-500 mt-1">支援 Visa / Mastercard / JCB</div>
           </div>
           <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
             <div class="font-bold text-sm text-amber-900">💵 LISA SPA 門市付現</div>
@@ -332,9 +324,9 @@
       <div>
         <div class="font-bold text-sm text-white mb-2">聯絡與門市資訊</div>
         <ul class="text-xs space-y-1.5 text-slate-400">
-          <li>📍 Grand World, Shophouse VH 56, Đặc khu, Phú Quốc,Vin Holidays Fiesta 正門口對面</li>
+          <li>📍 Grand World, Shophouse VH 153, Gành Dầu, Phú Quốc</li>
           <li>💆‍♀️ 越南取票據點：LISA SPA（越式洗髮・按摩・美甲）</li>
-          <li>📞 熱線 / WhatsApp：+84 978 003 115</li>
+          <li>📞 熱線 / WhatsApp：+84 328 915 685</li>
           <li>✉️ Email：info@bluewavestravel.com</li>
         </ul>
       </div>
@@ -475,14 +467,6 @@
               <label class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
                 <input type="radio" name="paymentMethod" value="bank_transfer" class="accent-teal-600" checked />
                 <span class="text-xs sm:text-sm font-semibold text-slate-800">🏦 台灣銀行轉帳</span>
-              </label>
-              <label class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
-                <input type="radio" name="paymentMethod" value="line_pay" class="accent-teal-600" />
-                <span class="text-xs sm:text-sm font-semibold text-slate-800">📱 LINE Pay / 街口</span>
-              </label>
-              <label class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60 border-slate-200">
-                <input type="radio" name="paymentMethod" value="credit_card" class="accent-teal-600" />
-                <span class="text-xs sm:text-sm font-semibold text-slate-800">💳 信用卡刷卡</span>
               </label>
               <label id="cash-payment-label" class="cursor-pointer border-2 rounded-xl p-2.5 transition flex items-center gap-2 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/60 border-slate-200">
                 <input type="radio" name="paymentMethod" value="cash_pickup" class="accent-amber-600" />
@@ -1169,8 +1153,6 @@
 
       const payMap = {
         bank_transfer: "台灣銀行轉帳 / ATM 匯款",
-        line_pay: "LINE Pay / 街口支付",
-        credit_card: "信用卡線上刷卡",
         cash_pickup: "越南 LISA SPA 門市現金付款"
       };
 
