@@ -345,6 +345,54 @@
     </div>
   </footer>
 
+  <!-- Product Detail Gallery Modal (4 Photos + Description) -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div class="min-w-0 pr-4">
+          <span id="detail-cat-badge" class="inline-block text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full"></span>
+          <h3 id="detail-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 truncate"></h3>
+        </div>
+        <button id="close-detail-modal" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition" aria-label="關閉詳情">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- 4-Photo Gallery -->
+        <div>
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+            <img id="detail-main-img" src="" alt="商品詳情主圖" class="w-full h-full object-cover transition duration-200" />
+            <span id="detail-photo-counter" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-black/60 text-white backdrop-blur-sm">1 / 4</span>
+          </div>
+          <div id="detail-thumbs" class="grid grid-cols-4 gap-2.5 mt-3"></div>
+        </div>
+
+        <!-- Description Box -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="file-text" class="w-4 h-4 text-teal-600"></i>
+            商品圖文詳細說明
+          </div>
+          <p id="detail-desc-short" class="text-sm text-slate-700 leading-relaxed"></p>
+          <div id="detail-meta-info" class="text-xs text-teal-700 font-semibold bg-teal-50 px-3 py-1.5 rounded-lg inline-block"></div>
+          <div id="detail-desc-long" class="pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-4 sticky bottom-0">
+        <div>
+          <div class="text-xs text-slate-500">參考優惠價</div>
+          <div id="detail-price" class="text-lg font-extrabold text-orange-600"></div>
+        </div>
+        <button id="detail-to-booking-btn" type="button" class="px-6 py-2.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          立即選擇方案
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Product Detail Modal -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
@@ -551,6 +599,8 @@
       sunset: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_15462639544489665566.jpg",
       hotel: "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_10801543577221070919.jpg"
     };
+
+    const GALLERY_POOL = ["images/hero.jpg", "images/lisa-spa.jpg", "images/tk-01.jpg", "images/tr-07.jpg", "images/ht-01.jpg"];
 
     const PRODUCTS = [
       // --- TICKETS: Vinpearl & Grand World (14) ---
@@ -787,7 +837,13 @@
               <div class="mt-2.5 text-[11px] text-teal-700 font-medium bg-teal-50/70 px-2.5 py-1 rounded-lg truncate">
                 ${p.meta}
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+              <div class="mt-3">
+                <button type="button" class="open-detail-trigger w-full py-1.5 px-3 rounded-lg border border-teal-200 bg-teal-50/70 hover:bg-teal-100 text-teal-800 text-xs font-bold transition flex items-center justify-center gap-1.5" data-id="${p.id}">
+                  <i data-lucide="images" class="w-3.5 h-3.5"></i>
+                  查看圖文詳情（4張照片・介紹）
+                </button>
+              </div>
+              <div class="mt-2.5 pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
                 <div>
                   <div class="text-[11px] text-slate-400">
                     ${hasChildDiff ? "成人價" : (p.category === "hotels" ? "每晚起" : "優惠價")}
@@ -806,6 +862,7 @@
           </article>
         `;
       }).join("");
+      lucide.createIcons();
     }
 
     function updateCurrencyButtons() {
@@ -1058,9 +1115,89 @@
     });
 
     document.getElementById("product-grid").addEventListener("click", (e) => {
+      const detailBtn = e.target.closest(".open-detail-trigger");
+      if (detailBtn) {
+        openDetailModal(detailBtn.dataset.id);
+        return;
+      }
       const trigger = e.target.closest(".open-product-trigger");
       if (trigger) openProductModal(trigger.dataset.id);
     });
+    function getProductGallery(p) {
+      if (Array.isArray(p.gallery) && p.gallery.length === 4) return p.gallery;
+      const pool = GALLERY_POOL;
+      const extras = pool.filter((img) => img !== p.img).slice(0, 3);
+      return [p.img, ...extras];
+    }
+
+    let currentDetailProductId = null;
+
+    function openDetailModal(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      currentDetailProductId = p.id;
+
+      document.getElementById("detail-cat-badge").textContent = getCategoryLabel(p.category);
+      document.getElementById("detail-title").textContent = p.name;
+      document.getElementById("detail-desc-short").textContent = p.desc;
+      document.getElementById("detail-meta-info").textContent = p.meta;
+      document.getElementById("detail-desc-long").textContent = p.detailDesc || (
+        "【詳細介紹預留區】\n• 這裡可放入完整行程安排、開放時間、接駁方式或使用須知。\n• 上方 4 格照片支援點選切換大圖，後續可隨時替換為您的實拍照片。"
+      );
+      document.getElementById("detail-price").textContent = `${formatPrice(p.adultVnd)} / ${p.unitLabel}`;
+
+      const photos = getProductGallery(p);
+      const mainImg = document.getElementById("detail-main-img");
+      const counter = document.getElementById("detail-photo-counter");
+      const thumbs = document.getElementById("detail-thumbs");
+
+      function selectPhoto(idx) {
+        mainImg.src = photos[idx];
+        counter.textContent = `${idx + 1} / ${photos.length}`;
+        thumbs.querySelectorAll(".detail-thumb-btn").forEach((btn, i) => {
+          btn.className = i === idx
+            ? "detail-thumb-btn relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-teal-600 ring-2 ring-teal-200 transition"
+            : "detail-thumb-btn relative aspect-[4/3] rounded-lg overflow-hidden border border-slate-200 opacity-75 hover:opacity-100 transition";
+        });
+      }
+
+      thumbs.innerHTML = photos.map((src, i) => `
+        <button type="button" class="detail-thumb-btn relative aspect-[4/3] rounded-lg overflow-hidden border border-slate-200" data-idx="${i}">
+          <img src="${src}" alt="詳情縮圖 ${i + 1}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-1 right-1 bg-black/55 text-white text-[10px] px-1.5 rounded">${i + 1}</span>
+        </button>
+      `).join("");
+
+      thumbs.onclick = (e) => {
+        const btn = e.target.closest(".detail-thumb-btn");
+        if (btn) selectPhoto(parseInt(btn.dataset.idx, 10));
+      };
+
+      selectPhoto(0);
+
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentDetailProductId = null;
+    }
+
+    document.getElementById("close-detail-modal").addEventListener("click", closeDetailModal);
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeDetailModal();
+    });
+    document.getElementById("detail-to-booking-btn").addEventListener("click", () => {
+      const pid = currentDetailProductId;
+      closeDetailModal();
+      if (pid) openProductModal(pid);
+    });
+
 
     document.getElementById("close-product-modal").addEventListener("click", closeProductModal);
     document.getElementById("product-modal").addEventListener("click", (e) => {
